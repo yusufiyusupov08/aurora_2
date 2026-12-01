@@ -2,8 +2,7 @@
 
 ## Product intent & audience
 
-- Web application intended for public production deployment.
-- App source lives in a `Bolt/` subfolder, not at the project root.
+- Web application intended for public production deployment via Bolt's built-in publisher.
 
 ## Brand personality & voice
 
@@ -15,13 +14,13 @@
 
 ## Decisions, constraints & rationale
 
-- Build tool: Vite; output directory is `dist` (made explicit in `Bolt/vite.config.ts` for deployment scanner detection).
-- Deployment target: Netlify.
-- Root-level `netlify.toml` added because publishers scan the project root, but the actual app and build are in the `Bolt/` subfolder. It specifies the base directory, build command, and `dist` publish directory.
-- `Bolt/public/_redirects` contains a SPA catch-all rule; Vite copies it into `dist` during build.
-- Build verified to complete successfully with `_redirects` present in output.
+- App files were moved from `Bolt/` subfolder to the project root so Bolt's publisher can detect the build configuration; the publisher expects package files, build script, and `dist` output at the top level.
+- Build tool: Vite; output directory is `dist`.
+- `netlify.toml` was removed — Bolt runs its own build before any host config applies, so it was unnecessary.
+- SPA catch-all redirect rule is still present in the build output for page refresh support.
+- Build and lint verified to pass cleanly at the project root.
+- Unrelated folders (photos, Appsmith) were left untouched during the move.
 
 ## Open questions & assumptions
 
-- Netlify is assumed to be the primary/only deployment target; other hosts may need equivalent config if added later.
-- Whether the app will remain in the `Bolt/` subfolder or may eventually move to the project root is unresolved.
+- Bolt's publisher is assumed to be the primary deployment path; other hosts may need their own config if added later.
